@@ -88,7 +88,7 @@ export default function Footer() {
           </a>
 
           <a
-            href="https://wa.me/91XXXXXXXXXX"
+            href="https://wa.me/919381179877"
             className="block text-green-600 font-medium"
           >
             💬 WhatsApp Chat

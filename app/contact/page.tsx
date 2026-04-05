@@ -96,7 +96,7 @@ Message: ${form.message}`;
 
             {/* PRIMARY CTA */}
             <a
-              href={`https://wa.me/91XXXXXXXXXX?text=${encodeURIComponent(
+              href={`https://wa.me/919381179877?text=${encodeURIComponent(
                 whatsappMessage
               )}`}
               className="block text-center bg-green-600 text-white py-3 rounded-lg font-medium hover:scale-105 transition"
@@ -152,14 +152,14 @@ Message: ${form.message}`;
             {/* QUICK ACTION */}
             <div className="flex gap-4">
               <a
-                href="https://wa.me/91XXXXXXXXXX"
+                href="https://wa.me/919381179877"
                 className="bg-green-600 text-white px-4 py-2 rounded-lg"
               >
                 WhatsApp
               </a>
 
               <a
-                href="tel:+91XXXXXXXXXX"
+                href="tel:+919381179877"
                 className="border px-4 py-2 rounded-lg"
               >
                 Call Now
