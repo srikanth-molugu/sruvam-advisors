@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
 import Image from "next/image";
+import { useState, useEffect } from "react";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -17,23 +17,23 @@ export default function Navbar() {
   return (
     <nav
       className={`sticky top-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-white/90 backdrop-blur-md shadow-md"
-          : "bg-white"
+        scrolled ? "bg-white/90 backdrop-blur-md shadow-md" : "bg-white"
       }`}
     >
       <div className="max-w-6xl mx-auto flex items-center justify-between px-6 py-4">
 
-        {/* LOGO + BRAND */}
+        {/* LOGO + BRAND NAME */}
         <Link href="/" className="flex items-center gap-2">
-          <Image
-            src="/logo1.png"
-            alt="Sruvam Advisors Logo"
-            width={60}
-            height={60}
-          />
+          <div className="relative w-10 h-10 md:w-12 md:h-12">
+            <Image
+              src="/logo1.png"
+              alt="Sruvam Advisors Logo"
+              fill
+              style={{ objectFit: "contain" }}
+            />
+          </div>
           <div className="leading-tight">
-            <p className="font-semibold text-lg text-blue-600 hover:text-blue-700 transition-colors duration-200">
+            <p className="font-semibold text-base md:text-lg text-blue-600 hover:text-blue-700 transition-colors duration-200">
               SREE SRUVAM ADVISORS
             </p>
             <p className="text-xs text-gray-500">Compliance Made Simple</p>
@@ -68,20 +68,14 @@ export default function Navbar() {
 
       {/* MOBILE MENU */}
       {menuOpen && (
-        <div className="md:hidden px-6 pb-6 space-y-4 bg-white shadow animate-slide-down">
-          <Link href="/" onClick={() => setMenuOpen(false)} className="block hover:text-blue-600 transition">
-            Home
-          </Link>
-          <Link href="/services" onClick={() => setMenuOpen(false)} className="block hover:text-blue-600 transition">
-            Services
-          </Link>
-          <Link href="/contact" onClick={() => setMenuOpen(false)} className="block hover:text-blue-600 transition">
-            Contact
-          </Link>
+        <div className="md:hidden px-6 pb-6 space-y-4 bg-white shadow">
+          <Link href="/" onClick={() => setMenuOpen(false)} className="block">Home</Link>
+          <Link href="/services" onClick={() => setMenuOpen(false)} className="block">Services</Link>
+          <Link href="/contact" onClick={() => setMenuOpen(false)} className="block">Contact</Link>
           <Link
             href="/contact"
             onClick={() => setMenuOpen(false)}
-            className="block bg-gradient-to-r from-blue-600 to-purple-600 text-white text-center py-3 rounded-lg shadow hover:scale-105 transition"
+            className="block bg-gradient-to-r from-blue-600 to-purple-600 text-white text-center py-3 rounded-lg"
           >
             Book Consultation
           </Link>
