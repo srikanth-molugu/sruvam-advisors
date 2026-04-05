@@ -95,7 +95,7 @@ export default function ServicesPage() {
                 </Link>
 
                 <a
-                  href="https://wa.me/919381179877"
+                  href="https://wa.me/917095520503"
                   className="flex-1 text-center border py-2 rounded-lg"
                 >
                   WhatsApp

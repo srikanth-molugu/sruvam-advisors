@@ -3,7 +3,7 @@
 export default function WhatsAppButton() {
   return (
     <a
-      href="https://wa.me/919381179877?text=Hi, I need help with your services."
+      href="https://wa.me/917095520503?text=Hi, I need help with your services."
       target="_blank"
       rel="noopener noreferrer"
       className="fixed bottom-6 right-6 flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white px-4 py-3 rounded-full shadow-lg z-50"

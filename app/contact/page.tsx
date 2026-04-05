@@ -12,14 +12,53 @@ export default function ContactPage() {
     message: "",
   });
 
-  const handleChange = (e: any) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
+  const [errors, setErrors] = useState<any>({});
+
+  const validate = () => {
+    const newErrors: any = {};
+
+    if (!form.name.trim()) {
+      newErrors.name = "Name is required";
+    }
+
+    if (!form.phone.trim()) {
+      newErrors.phone = "Phone number is required";
+    } else if (!/^[6-9]\d{9}$/.test(form.phone)) {
+      newErrors.phone = "Enter a valid 10-digit Indian number";
+    }
+
+    if (!form.service || form.service === "Select Service") {
+      newErrors.service = "Please select a service";
+    }
+
+    return newErrors;
   };
 
-  const whatsappMessage = `Hello, my name is ${form.name}.
+  const handleChange = (e: any) => {
+    setForm({ ...form, [e.target.name]: e.target.value });
+
+    // Remove error when user types
+    setErrors({ ...errors, [e.target.name]: "" });
+  };
+
+  const handleSubmit = () => {
+    const validationErrors = validate();
+
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
+      return;
+    }
+
+    const whatsappMessage = `Hello, my name is ${form.name}.
 I want help with: ${form.service}.
 Phone: ${form.phone}.
 Message: ${form.message}`;
+
+    window.open(
+      `https://wa.me/919381179877?text=${encodeURIComponent(whatsappMessage)}`,
+      "_blank"
+    );
+  };
 
   return (
     <>
@@ -37,7 +76,6 @@ Message: ${form.message}`;
             Get the right guidance for your business — quick, simple, and reliable.
           </p>
 
-          {/* TRUST */}
           <div className="flex justify-center gap-6 text-sm text-gray-500 pt-2">
             <span>✔ Free Consultation</span>
             <span>✔ Fast Response</span>
@@ -59,34 +97,51 @@ Message: ${form.message}`;
               Fill in your details — we’ll contact you within 10 minutes.
             </p>
 
-            <input
-              name="name"
-              placeholder="Full Name"
-              className="w-full border p-3 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"
-              onChange={handleChange}
-              required
-            />
+            {/* NAME */}
+            <div>
+              <input
+                name="name"
+                placeholder="Full Name"
+                className="w-full border p-3 rounded-lg"
+                onChange={handleChange}
+              />
+              {errors.name && (
+                <p className="text-red-500 text-sm">{errors.name}</p>
+              )}
+            </div>
 
-            <input
-              name="phone"
-              placeholder="Phone Number"
-              className="w-full border p-3 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"
-              onChange={handleChange}
-              required
-            />
+            {/* PHONE */}
+            <div>
+              <input
+                name="phone"
+                placeholder="Phone Number"
+                className="w-full border p-3 rounded-lg"
+                onChange={handleChange}
+              />
+              {errors.phone && (
+                <p className="text-red-500 text-sm">{errors.phone}</p>
+              )}
+            </div>
 
-            <select
-              name="service"
-              className="w-full border p-3 rounded-lg"
-              onChange={handleChange}
-            >
-              <option>Select Service</option>
-              <option>Company Registration</option>
-              <option>GST Registration</option>
-              <option>ROC Compliance</option>
-              <option>Other</option>
-            </select>
+            {/* SERVICE */}
+            <div>
+              <select
+                name="service"
+                className="w-full border p-3 rounded-lg"
+                onChange={handleChange}
+              >
+                <option>Select Service</option>
+                <option>Company Registration</option>
+                <option>GST Registration</option>
+                <option>ROC Compliance</option>
+                <option>Other</option>
+              </select>
+              {errors.service && (
+                <p className="text-red-500 text-sm">{errors.service}</p>
+              )}
+            </div>
 
+            {/* MESSAGE */}
             <textarea
               name="message"
               placeholder="Brief Requirement (optional)"
@@ -94,17 +149,14 @@ Message: ${form.message}`;
               onChange={handleChange}
             />
 
-            {/* PRIMARY CTA */}
-            <a
-              href={`https://wa.me/919381179877?text=${encodeURIComponent(
-                whatsappMessage
-              )}`}
-              className="block text-center bg-green-600 text-white py-3 rounded-lg font-medium hover:scale-105 transition"
+            {/* CTA */}
+            <button
+              onClick={handleSubmit}
+              className="w-full bg-green-600 text-white py-3 rounded-lg font-medium hover:scale-105 transition"
             >
               Continue on WhatsApp
-            </a>
+            </button>
 
-            {/* SECONDARY CTA */}
             <a
               href="tel:+91XXXXXXXXXX"
               className="block text-center border py-3 rounded-lg hover:bg-gray-100 transition"
@@ -114,9 +166,8 @@ Message: ${form.message}`;
 
           </div>
 
-          {/* CONTACT INFO */}
+          {/* CONTACT INFO (unchanged) */}
           <div className="space-y-8">
-
             <div>
               <h2 className="text-xl font-semibold mb-3">
                 Contact Information
@@ -124,59 +175,18 @@ Message: ${form.message}`;
 
               <div className="text-gray-600 space-y-2">
                 <p>📍 Flat No. 108, Global Enclave</p>
-                <p>Gayatri Nagar, Vivekananda Nagar</p>
+                <p>Usha Mullapudi Road, Bhagyanagar Colony</p>
                 <p>Kukatpally, Hyderabad - 500072</p>
                 <p>Telangana, India</p>
               </div>
             </div>
 
             <div className="text-gray-600 space-y-2">
-              <p>📞 +91 XXXXX XXXXX</p>
-              <p>✉️ your@email.com</p>
+              <p>📞 +91 70955 20503</p>
+              <p>✉️ contact@sreesruvamadvisory.com</p>
             </div>
-
-            {/* TRUST BOX */}
-            <div className="bg-gray-50 p-6 rounded-xl shadow">
-              <h3 className="font-semibold mb-2">
-                Why Clients Choose Us
-              </h3>
-
-              <ul className="text-sm text-gray-600 space-y-1">
-                <li>✔ 100+ Businesses Served</li>
-                <li>✔ Fast Turnaround Time</li>
-                <li>✔ Transparent Pricing</li>
-                <li>✔ End-to-End Support</li>
-              </ul>
-            </div>
-
-            {/* QUICK ACTION */}
-            <div className="flex gap-4">
-              <a
-                href="https://wa.me/919381179877"
-                className="bg-green-600 text-white px-4 py-2 rounded-lg"
-              >
-                WhatsApp
-              </a>
-
-              <a
-                href="tel:+919381179877"
-                className="border px-4 py-2 rounded-lg"
-              >
-                Call Now
-              </a>
-            </div>
-
           </div>
 
-        </section>
-
-        {/* MAP */}
-        <section className="max-w-6xl mx-auto py-16">
-          <iframe
-            src="https://www.google.com/maps?q=Kukatpally,Hyderabad&output=embed"
-            className="w-full h-[400px] rounded-2xl shadow"
-            loading="lazy"
-          ></iframe>
         </section>
 
       </main>

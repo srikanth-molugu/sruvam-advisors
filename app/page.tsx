@@ -1,6 +1,7 @@
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import Link from "next/link";
+import LeadForm from "./components/LeadForm";
 
 export default function Home() {
   return (
@@ -137,49 +138,7 @@ export default function Home() {
         </section>
 
         {/* LEAD FORM */}
-        <section className="py-24 px-6">
-          <div className="max-w-3xl mx-auto card p-8">
-
-            <h2 className="text-2xl font-bold text-center mb-6">
-              Get Free Consultation
-            </h2>
-
-            <form className="grid gap-4">
-
-              <input
-                type="text"
-                placeholder="Full Name"
-                className="input"
-                required
-              />
-
-              <input
-                type="tel"
-                placeholder="Phone Number"
-                className="input"
-                required
-              />
-
-              <select className="input">
-                <option>Select Service</option>
-                <option>Company Incorporation</option>
-                <option>GST Registration</option>
-                <option>ROC Compliance</option>
-                <option>Other</option>
-              </select>
-
-              <button type="submit" className="btn-primary">
-                Request Callback
-              </button>
-
-            </form>
-
-            <p className="text-sm text-gray-500 text-center mt-4">
-              We’ll contact you within 10–15 minutes.
-            </p>
-
-          </div>
-        </section>
+          <LeadForm />
 
         {/* FINAL CTA */}
         <section className="py-20 text-center px-6 bg-soft">

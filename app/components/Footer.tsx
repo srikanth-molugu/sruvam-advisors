@@ -15,8 +15,9 @@ export default function Footer() {
             End-to-end business compliance solutions for startups, SMEs, and growing companies across India.
           </p>
 
+          {/* ✅ FIXED: Removed dynamic date */}
           <p className="text-gray-500 text-sm">
-            © {new Date().getFullYear()} Sruvam Advisors. All rights reserved.
+            © 2026 Sruvam Advisors. All rights reserved.
           </p>
         </div>
 
@@ -75,10 +76,13 @@ export default function Footer() {
         <div className="space-y-4">
           <h4 className="font-semibold">Contact</h4>
 
-          <p className="text-gray-600">
-            Flat No. 108, Global Enclave, Gayatri Nagar, Vivekananda Nagar,
-            Kukatpally, Hyderabad - 500072
-          </p>
+          {/* ✅ FIXED: Proper HTML structure */}
+          <div className="text-gray-600 space-y-1">
+            <p>📍 Flat No. 108, Global Enclave</p>
+            <p>Usha Mullapudi Road, Bhagyanagar Colony</p>
+            <p>Kukatpally, Hyderabad - 500072</p>
+            <p>Telangana, India</p>
+          </div>
 
           <a
             href="tel:+91XXXXXXXXXX"
@@ -88,7 +92,9 @@ export default function Footer() {
           </a>
 
           <a
-            href="https://wa.me/919381179877"
+            href="https://wa.me/917095520503"
+            target="_blank"
+            rel="noopener noreferrer"
             className="block text-green-600 font-medium"
           >
             💬 WhatsApp Chat
