@@ -1,5 +1,6 @@
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import Image from "next/image";
 import Link from "next/link";
 import LeadForm from "./components/LeadForm";
 
@@ -49,10 +50,12 @@ export default function Home() {
             </div>
 
             {/* RIGHT */}
-            <img
+            <Image
               src="https://images.unsplash.com/photo-1554224155-6726b3ff858f"
               alt="Business Consulting"
-              className="rounded-2xl shadow-xl"
+              width={800}
+              height={600}
+              className="rounded-2xl shadow-xl w-full h-auto"
             />
 
           </div>

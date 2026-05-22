@@ -2,7 +2,9 @@
 
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import { useState } from "react";
+import { ChangeEvent, useState } from "react";
+
+type ContactFormErrors = Partial<Record<"name" | "phone" | "service", string>>;
 
 export default function ContactPage() {
   const [form, setForm] = useState({
@@ -12,10 +14,10 @@ export default function ContactPage() {
     message: "",
   });
 
-  const [errors, setErrors] = useState<any>({});
+  const [errors, setErrors] = useState<ContactFormErrors>({});
 
   const validate = () => {
-    const newErrors: any = {};
+    const newErrors: ContactFormErrors = {};
 
     if (!form.name.trim()) {
       newErrors.name = "Name is required";
@@ -34,11 +36,16 @@ export default function ContactPage() {
     return newErrors;
   };
 
-  const handleChange = (e: any) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
+  const handleChange = (
+    e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
+  ) => {
+    const { name, value } = e.target;
+    setForm({ ...form, [name]: value });
 
     // Remove error when user types
-    setErrors({ ...errors, [e.target.name]: "" });
+    if (name !== "message") {
+      setErrors({ ...errors, [name]: "" });
+    }
   };
 
   const handleSubmit = () => {
