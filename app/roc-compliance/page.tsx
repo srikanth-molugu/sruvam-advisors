@@ -1,5 +1,6 @@
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import Image from "next/image";
 import Link from "next/link";
 
 export default function ROCCompliance() {
@@ -49,21 +50,14 @@ export default function ROCCompliance() {
             </div>
           </div>
 
-          <img
+          <Image
             src="https://images.unsplash.com/photo-1554224154-26032ffc0d07"
-            className="rounded-2xl shadow-xl"
+            alt="ROC compliance consultation"
+            width={800}
+            height={600}
+            className="rounded-2xl shadow-xl w-full h-auto"
           />
 
-        </section>
-
-        {/* PRICING */}
-        <section className="max-w-4xl mx-auto text-center bg-gradient-to-r from-blue-50 to-purple-50 p-8 rounded-2xl shadow">
-          <h2 className="text-2xl font-bold mb-2">
-            ROC Compliance Starting at ₹999*
-          </h2>
-          <p className="text-gray-600 text-sm">
-            Pricing depends on company type and filings required.
-          </p>
         </section>
 
         {/* WHAT IS ROC */}

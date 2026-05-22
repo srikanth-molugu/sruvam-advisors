@@ -50,25 +50,21 @@ export default function ServicesPage() {
             {
               title: "Company Incorporation",
               desc: "Register Pvt Ltd, LLP, OPC with complete support.",
-              price: "Starting ₹999",
               link: "/company-incorporation",
             },
             {
               title: "GST Registration",
               desc: "Quick GST registration and compliance setup.",
-              price: "Starting ₹499",
               link: "/gst-registration",
             },
             {
               title: "ROC Compliance",
               desc: "Annual filings, returns, and company compliance.",
-              price: "Starting ₹999",
               link: "/roc-compliance",
             },
             {
               title: "Tax & Audit",
               desc: "Accounting, tax filing, and audit services.",
-              price: "Custom Pricing",
               link: "/contact",
             },
           ].map((s) => (
@@ -80,10 +76,6 @@ export default function ServicesPage() {
                 <h2 className="text-xl font-semibold">{s.title}</h2>
 
                 <p className="text-gray-600 mt-2">{s.desc}</p>
-
-                <p className="text-blue-600 font-medium mt-3">
-                  {s.price}
-                </p>
               </div>
 
               <div className="mt-6 flex gap-3">

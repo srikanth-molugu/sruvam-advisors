@@ -1,6 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { ChangeEvent, FormEvent, useState } from "react";
+
+type LeadFormFields = "name" | "phone" | "service";
+type LeadFormErrors = Partial<Record<LeadFormFields, string>>;
 
 function LeadForm() {
   const [form, setForm] = useState({
@@ -9,11 +12,11 @@ function LeadForm() {
     service: "",
   });
 
-  const [errors, setErrors] = useState<any>({});
+  const [errors, setErrors] = useState<LeadFormErrors>({});
   const [success, setSuccess] = useState(false);
 
   const validate = () => {
-    const newErrors: any = {};
+    const newErrors: LeadFormErrors = {};
 
     if (!form.name.trim()) {
       newErrors.name = "Name is required";
@@ -32,12 +35,15 @@ function LeadForm() {
     return newErrors;
   };
 
-  const handleChange = (e: any) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
-    setErrors({ ...errors, [e.target.name]: "" });
+  const handleChange = (
+    e: ChangeEvent<HTMLInputElement | HTMLSelectElement>
+  ) => {
+    const { name, value } = e.target;
+    setForm({ ...form, [name]: value });
+    setErrors({ ...errors, [name]: "" });
   };
 
-  const handleSubmit = (e: any) => {
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     const validationErrors = validate();
